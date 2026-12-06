@@ -26,6 +26,29 @@
     defaultTarget = "horizontal";
   };
 
+  # Memory pressure: the machine has no disk swap (swapDevices = [ ]), so a
+  # memory spike used to freeze it solid before the kernel OOM killer acted.
+  # zram gives it a compressed in-RAM swap to absorb spikes (slow, not frozen),
+  # and earlyoom kills the biggest offender while the desktop is still usable.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
+  # Default thresholds (SIGTERM at <10% free RAM and <10% free swap, SIGKILL
+  # at half that). --avoid matches the process name (comm, 15 chars max) and
+  # only lowers the kill priority: an avoided process can still be killed if
+  # it is by far the biggest. Covers the graphical session (gdm, Xorg,
+  # xmonad), VS Code (all of its processes are named "code") and the Docker
+  # daemons; processes inside containers are not covered.
+  services.earlyoom = {
+    enable = true;
+    extraArgs = [
+      "--avoid"
+      "^(gdm.*|Xorg|X|xmonad.*|code|dockerd|containerd.*|docker-proxy)$"
+    ];
+  };
+
   # Laptop-specific configurations can be added here
   # For example: battery management, power profiles, etc.
 }
