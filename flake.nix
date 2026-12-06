@@ -22,12 +22,12 @@
     };
 
     # nixpkgs-unstable costuma atrasar alguns dias em relação ao release do
-    # claude-code. O manifest.json vendorado aponta a mesma derivation do
+    # claude-code. O manifest.zst.json vendorado aponta a mesma derivation do
     # nixpkgs para o binário oficial mais novo. Para atualizar:
-    #   curl -sf https://downloads.claude.ai/claude-code-releases/<versão>/manifest.json \
-    #     > home/programs/claude-code/manifest.json
+    #   curl -sf https://downloads.claude.ai/claude-code-releases/<versão>/manifest.zst.json \
+    #     > home/programs/claude-code/manifest.zst.json
     claude-code-latest = pkgs-unstable.claude-code.override {
-      manifest = nixpkgs.lib.importJSON ./home/programs/claude-code/manifest.json;
+      manifest = nixpkgs.lib.importJSON ./home/programs/claude-code/manifest.zst.json;
     };
   in {
     nixosConfigurations = {
@@ -41,6 +41,7 @@
               (final: prev: {
                 claude-code = claude-code-latest;
                 anki-bin = pkgs-unstable.anki-bin;
+                vscode = pkgs-unstable.vscode;
               })
             ]; 
           }
@@ -65,6 +66,7 @@
               (final: prev: {
                 claude-code = claude-code-latest;
                 anki-bin = pkgs-unstable.anki-bin;
+                vscode = pkgs-unstable.vscode;
               })
             ]; 
           }
