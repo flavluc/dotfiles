@@ -21,6 +21,12 @@
     # Enables nvidia-suspend/resume services and preserves video memory
     # allocations across sleep — this is the actual fix for the black screen.
     powerManagement.enable = true;
+    # With open modules + driver >= 595 this defaults to true, replacing the
+    # nvidia-suspend/resume systemd services with in-kernel suspend notifiers.
+    # On this machine that path breaks resume (system wakes, display never
+    # comes back — journal shows "PM: suspend entry" with no exit). Force the
+    # classic, battle-tested systemd-services path instead.
+    powerManagement.kernelSuspendNotifier = false;
     # Open kernel module is the supported choice for Turing+ (GA104 included).
     open = true;
     nvidiaSettings = true;
