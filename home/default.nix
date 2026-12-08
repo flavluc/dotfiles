@@ -91,7 +91,7 @@ let
     kubectl              # kubernetes command-line tool
     kubectx              # switch between clusters (kubectx) and namespaces (kubens)
     leiningen
-    nodejs
+    nodejs_26            # Node 26 (o atributo `nodejs` ainda aponta pro 24 LTS)
     tsx                  # TS runner (nodePackages.ts-node removed in 26.05)
     typescript           # moved to top level (was nodePackages.typescript)
     ocaml
